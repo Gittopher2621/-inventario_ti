@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block titulo %}Productos · Inventario TI{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>Productos</h1>
+  <a class="boton primario" href="{{ url_for('productos.nuevo') }}">+ Nuevo producto</a>
+</div>
+
+<form method="get" class="filtros">
+  <input name="q" value="{{ q }}" maxlength="100" placeholder="Buscar por nombre o código">
+  <select name="categoria">
+    <option value="">Todas las categorías</option>
+    {% for c in categorias %}
+      <option value="{{ c.id_categoria }}" {{ 'selected' if categoria == c.id_categoria|string }}>{{ c.nombre }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Buscar</button>
+  {% if q or categoria %}<a href="{{ url_for('productos.lista') }}">Limpiar</a>{% endif %}
+</form>
+
+{% if stock_bajo %}
+<div class="alerta error">
+  ⚠ {{ stock_bajo|length }} producto(s) con stock bajo:
+  {% for p in stock_bajo %}{{ p.codigo }}{{ ', ' if not loop.last }}{% endfor %}
+</div>
+{% endif %}
+
+<table>
+  <thead>
+    <tr>
+      <th>Código</th><th>Nombre</th><th>Categoría</th>
+      <th class="num">Precio</th><th class="num">Stock</th><th class="num">Mínimo</th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in productos %}
+    <tr class="{{ 'bajo' if p.stock <= p.stock_minimo }}">
+      <td>{{ p.codigo }}</td>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.categoria }}</td>
+      <td class="num">B/. {{ '%.2f'|format(p.precio) }}</td>
+      <td class="num"><strong>{{ p.stock }}</strong></td>
+      <td class="num">{{ p.stock_minimo }}</td>
+      <td class="acciones">
+        <a href="{{ url_for('productos.editar', id_producto=p.id_producto) }}">Editar</a>
+        <form method="post" action="{{ url_for('productos.eliminar', id_producto=p.id_producto) }}"
+              onsubmit='return confirm({{ ("¿Eliminar el producto " ~ p.codigo ~ "?")|tojson }});'>
+          <button type="submit" class="peligro">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="vacio">No se encontraron productos.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="nota">{{ productos|length }} producto(s)</p>
+{% endblock %}

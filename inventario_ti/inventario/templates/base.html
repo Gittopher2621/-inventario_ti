@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Inventario TI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+  {% if session.usuario %}
+  <header class="barra">
+    <span class="marca">Inventario TI</span>
+    <nav>
+      <a href="{{ url_for('productos.lista') }}" class="{{ 'activo' if request.blueprint == 'productos' }}">Productos</a>
+      <a href="{{ url_for('categorias.lista') }}" class="{{ 'activo' if request.blueprint == 'categorias' }}">Categorías</a>
+      <a href="{{ url_for('movimientos.lista') }}" class="{{ 'activo' if request.blueprint == 'movimientos' }}">Movimientos</a>
+      <a href="{{ url_for('auditoria.lista') }}" class="{{ 'activo' if request.blueprint == 'auditoria' }}">Auditoría</a>
+    </nav>
+    <span class="usuario {{ 'admin' if session.usuario == 'admin_app' else 'lector' }}">
+      {{ session.usuario }} · {{ session.rol }}
+    </span>
+    <a class="salir" href="{{ url_for('auth.logout') }}">Salir</a>
+  </header>
+  {% endif %}
+
+  <main>
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensaje in mensajes %}
+        <div class="alerta {{ categoria }}">{{ mensaje }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>

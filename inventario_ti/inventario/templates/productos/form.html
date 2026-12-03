@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }} · Inventario TI{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>{{ titulo }}</h1>
+  <a href="{{ url_for('productos.lista') }}">← Volver</a>
+</div>
+
+{% include "_errores.html" %}
+
+<form method="post" class="tarjeta formulario">
+  <label>Código
+    {% if editando %}
+    <input value="{{ producto.codigo }}" disabled>
+    <small>El código no cambia, aunque cambies la categoría.</small>
+    {% else %}
+    <input value="Se genera automáticamente" disabled>
+    <small>Según la categoría elegida, por ejemplo RED-004.</small>
+    {% endif %}
+  </label>
+  <label>Nombre
+    <input name="nombre" value="{{ producto.nombre or '' }}" required minlength="2" maxlength="100">
+  </label>
+  <label>Categoría
+    <select name="id_categoria" required>
+      <option value="">Elegir...</option>
+      {% for c in categorias %}
+        <option value="{{ c.id_categoria }}" {{ 'selected' if producto.id_categoria == c.id_categoria }}>{{ c.nombre }} ({{ c.prefijo }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Precio (B/.)
+    <input name="precio" value="{{ producto.precio if producto.precio is defined and producto.precio is not none else '' }}" required
+           inputmode="decimal" pattern="\d{1,7}([.,]\d{1,2})?" title="Número con máximo 2 decimales">
+  </label>
+  {% if editando %}
+  <label>Stock actual
+    <input value="{{ producto.stock }}" disabled>
+    <small>El stock se cambia registrando entradas o salidas en Movimientos.</small>
+  </label>
+  {% else %}
+  <label>Stock inicial
+    <input name="stock" type="number" min="0" max="100000" step="1"
+           value="{{ producto.stock if producto.stock is number else 0 }}" required>
+  </label>
+  {% endif %}
+  <label>Stock mínimo (alerta)
+    <input name="stock_minimo" type="number" min="0" max="100000" step="1"
+           value="{{ producto.stock_minimo if producto.stock_minimo is number else 5 }}" required>
+  </label>
+  <div class="botones">
+    <button type="submit" class="primario">Guardar</button>
+    <a href="{{ url_for('productos.lista') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

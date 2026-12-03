@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión · Inventario TI{% endblock %}
+{% block contenido %}
+<div class="login">
+  <h1>Inventario TI</h1>
+  <p class="sub">Inicia sesión con tu usuario de base de datos</p>
+  <form method="post" class="tarjeta">
+    <label>Usuario
+      <input name="usuario" required maxlength="30" autocomplete="username" placeholder="admin_app o viewer_app">
+    </label>
+    <label>Contraseña
+      <input name="clave" type="password" required maxlength="64" autocomplete="current-password">
+    </label>
+    <button type="submit" class="primario">Entrar</button>
+  </form>
+</div>
+{% endblock %}

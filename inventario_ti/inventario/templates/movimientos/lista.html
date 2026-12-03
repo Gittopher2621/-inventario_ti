@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Movimientos · Inventario TI{% endblock %}
+{% block contenido %}
+<h1>Movimientos</h1>
+
+{% include "_errores.html" %}
+
+<form method="post" class="tarjeta formulario fila">
+  <label class="ancho">Producto
+    <select name="id_producto" required>
+      <option value="">Elegir...</option>
+      {% for p in productos %}
+        <option value="{{ p.id_producto }}" {{ 'selected' if movimiento.id_producto == p.id_producto }}>
+          {{ p.codigo }} - {{ p.nombre }} (stock: {{ p.stock }})
+        </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Tipo
+    <select name="tipo" required>
+      <option value="ENTRADA" {{ 'selected' if movimiento.tipo == 'ENTRADA' }}>Entrada</option>
+      <option value="SALIDA" {{ 'selected' if movimiento.tipo == 'SALIDA' }}>Salida</option>
+    </select>
+  </label>
+  <label>Cantidad
+    <input name="cantidad" type="number" min="1" max="100000" step="1" value="{{ movimiento.cantidad or '' }}" required>
+  </label>
+  <label class="ancho">Nota
+    <input name="nota" value="{{ movimiento.nota or '' }}" maxlength="150" placeholder="Ej. Entrega a contabilidad">
+  </label>
+  <div class="botones">
+    <button type="submit" class="primario">Registrar</button>
+  </div>
+</form>
+
+<table>
+  <thead>
+    <tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th class="num">Cantidad</th><th>Nota</th></tr>
+  </thead>
+  <tbody>
+    {% for m in movimientos %}
+    <tr>
+      <td>{{ m.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+      <td>{{ m.codigo }} - {{ m.nombre }}</td>
+      <td><span class="etiqueta {{ m.tipo|lower }}">{{ m.tipo }}</span></td>
+      <td class="num">{{ m.cantidad }}</td>
+      <td>{{ m.nota or '' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="vacio">Sin movimientos todavía.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

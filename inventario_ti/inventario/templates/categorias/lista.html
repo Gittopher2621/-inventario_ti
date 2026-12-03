@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block titulo %}Categorías · Inventario TI{% endblock %}
+{% block contenido %}
+<h1>Categorías</h1>
+
+{% include "_errores.html" %}
+
+<form method="post" action="{{ url_for('categorias.lista') }}" class="tarjeta formulario fila">
+  <input type="hidden" name="id_categoria" value="{{ categoria.id_categoria or '' }}">
+  <label>Nombre
+    <input name="nombre" value="{{ categoria.nombre or '' }}" required minlength="2" maxlength="50">
+  </label>
+  <label>Prefijo
+    {% if categoria.id_categoria %}
+    <input value="{{ categoria.prefijo }}" disabled>
+    <input type="hidden" name="prefijo_actual" value="{{ categoria.prefijo }}">
+    {% else %}
+    <input name="prefijo" value="{{ categoria.prefijo or '' }}" required minlength="3" maxlength="3"
+           pattern="[A-Za-z]{3}" title="3 letras, ej. RED" style="text-transform: uppercase" placeholder="RED">
+    {% endif %}
+  </label>
+  <label class="ancho">Descripción
+    <input name="descripcion" value="{{ categoria.descripcion or '' }}" maxlength="150">
+  </label>
+  <div class="botones">
+    <button type="submit" class="primario">{{ 'Actualizar' if categoria.id_categoria else 'Agregar' }}</button>
+    {% if categoria.id_categoria %}<a href="{{ url_for('categorias.lista') }}">Cancelar</a>{% endif %}
+  </div>
+</form>
+
+<table>
+  <thead>
+    <tr><th>Nombre</th><th>Prefijo</th><th>Descripción</th><th class="num">Productos</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for c in categorias %}
+    <tr>
+      <td>{{ c.nombre }}</td>
+      <td>{{ c.prefijo }}</td>
+      <td>{{ c.descripcion or '' }}</td>
+      <td class="num">{{ c.productos }}</td>
+      <td class="acciones">
+        <a href="{{ url_for('categorias.lista', editar=c.id_categoria) }}">Editar</a>
+        <form method="post" action="{{ url_for('categorias.eliminar', id_categoria=c.id_categoria) }}"
+              onsubmit='return confirm({{ ("¿Eliminar la categoría " ~ c.nombre ~ "?")|tojson }});'>
+          <button type="submit" class="peligro">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

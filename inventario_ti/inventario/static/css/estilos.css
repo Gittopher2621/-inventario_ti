@@ -1,0 +1,119 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  color: #1f2328;
+  background: #f4f5f7;
+}
+
+/* barra de navegacion */
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  height: 56px;
+  background: #1e2a3a;
+  color: #fff;
+}
+.marca { font-weight: 600; font-size: 16px; }
+.barra nav { display: flex; gap: 4px; }
+.barra nav a {
+  color: #c9d1dc;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+.barra nav a:hover { background: #2c3b50; color: #fff; }
+.barra nav a.activo { background: #34506f; color: #fff; }
+.usuario {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+.usuario.admin { background: #d9f2e3; color: #11613a; }
+.usuario.lector { background: #fdebc8; color: #7a4b00; }
+.salir { color: #c9d1dc; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 16px; }
+.encabezado { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.encabezado h1 { margin: 0; }
+
+a { color: #2563a8; }
+
+/* formularios */
+input, select, button, .boton {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #c8ced6;
+  border-radius: 6px;
+  background: #fff;
+}
+input, select { height: 36px; }
+input:focus, select:focus { outline: 2px solid #8fb8e6; border-color: #2563a8; }
+input:user-invalid, select:user-invalid { border-color: #c62828; }
+button, .boton { cursor: pointer; text-decoration: none; color: #1f2328; display: inline-block; }
+button:hover, .boton:hover { background: #eef1f4; }
+.primario { background: #2563a8; border-color: #2563a8; color: #fff; }
+.primario:hover { background: #1d4f88; }
+.peligro { color: #b42318; border-color: #f0b4ae; background: #fff; padding: 4px 10px; }
+.peligro:hover { background: #fdecea; }
+
+.tarjeta {
+  background: #fff;
+  border: 1px solid #e1e5ea;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.formulario { display: grid; gap: 14px; max-width: 520px; }
+.formulario.fila { max-width: none; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: end; }
+.formulario.fila .ancho { grid-column: span 2; }
+label { display: grid; gap: 6px; font-weight: 500; }
+.formulario input, .formulario select { width: 100%; min-width: 0; }
+label small { font-weight: 400; color: #6b7280; }
+.botones { display: flex; gap: 12px; align-items: center; }
+
+.filtros { display: flex; gap: 8px; margin: 12px 0 16px; align-items: center; }
+.filtros input { flex: 1; max-width: 360px; }
+
+/* mensajes */
+.alerta { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; }
+.alerta.ok { background: #e3f5ea; color: #11613a; }
+.alerta.error { background: #fdecea; color: #9a1c12; }
+.alerta ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* tablas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #e1e5ea;
+  border-radius: 10px;
+  overflow: hidden;
+}
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eef0f3; }
+th { background: #f8f9fb; font-weight: 600; color: #4b5563; font-size: 13px; }
+.num { text-align: right; }
+tr.bajo td { background: #fff4f2; }
+tr.bajo td:nth-child(5) { color: #b42318; }
+.acciones { display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+.acciones form { margin: 0; }
+.vacio { text-align: center; color: #6b7280; padding: 24px; }
+.nota { color: #6b7280; font-size: 13px; }
+
+.etiqueta { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #eef1f4; }
+.etiqueta.entrada, .etiqueta.insert { background: #e3f5ea; color: #11613a; }
+.etiqueta.salida, .etiqueta.delete { background: #fdecea; color: #9a1c12; }
+.etiqueta.update { background: #e6eefa; color: #1d4f88; }
+
+/* login */
+.login { max-width: 360px; margin: 80px auto; }
+.login h1 { text-align: center; margin-bottom: 4px; }
+.login .sub { text-align: center; color: #6b7280; margin: 0 0 20px; }
+.login form { display: grid; gap: 14px; }

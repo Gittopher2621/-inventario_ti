@@ -1,0 +1,8 @@
+{% if errores %}
+<div class="alerta error">
+  <strong>Revisa los datos:</strong>
+  <ul>
+    {% for e in errores %}<li>{{ e }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}

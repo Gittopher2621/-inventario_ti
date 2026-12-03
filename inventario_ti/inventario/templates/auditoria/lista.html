@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Auditoría · Inventario TI{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>Auditoría</h1>
+  <form method="get" class="filtros">
+    <select name="usuario" onchange="this.form.submit()">
+      <option value="">Todos los usuarios</option>
+      <option value="admin_app" {{ 'selected' if usuario == 'admin_app' }}>admin_app</option>
+      <option value="viewer_app" {{ 'selected' if usuario == 'viewer_app' }}>viewer_app</option>
+    </select>
+  </form>
+</div>
+<p class="nota">Registro automático de cada cambio en la base de datos (quién, qué y cuándo).</p>
+
+<table>
+  <thead>
+    <tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Tabla</th><th class="num">ID</th><th>Detalle</th></tr>
+  </thead>
+  <tbody>
+    {% for r in registros %}
+    <tr>
+      <td>{{ r.fecha.strftime('%d/%m/%Y %H:%M:%S') }}</td>
+      <td>{{ r.usuario }}</td>
+      <td><span class="etiqueta {{ r.accion|lower }}">{{ r.accion }}</span></td>
+      <td>{{ r.tabla }}</td>
+      <td class="num">{{ r.id_registro }}</td>
+      <td>{{ r.detalle or '' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="vacio">Todavía no hay cambios registrados.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
